@@ -1,0 +1,31 @@
+[Unit]
+Description=CookieCloud Server
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/cookiecloud
+ExecStart=/usr/bin/cookiecloud-server
+
+# 服务器配置
+Environment="PORT=8888"
+Environment="DATA_DIR=/opt/cookiecloud/data"
+Environment="API_ROOT="
+Environment="GIN_MODE=release"
+
+# 重启策略
+Restart=always
+RestartSec=10
+
+# 日志配置
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cookiecloud
+
+# 安全配置
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,50 @@
+# Binaries
+bin/
+cookiecloud-server
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Go workspace file
+go.work
+
+# Dependency directories
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data directory
+data/
+*.json
+
+# Log files
+*.log
+
+# Deploy scripts and configs (contains sensitive info)
+# Only keep .example templates
+deploy-remote.sh
+deploy.sh
+nginx.conf
+nginx-fixed.conf
+cookiecloud.service
+
+# Environment files
+.env
+.env.local
+.env.*.local
